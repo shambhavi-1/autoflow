@@ -1,0 +1,27 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Env
+.env
+
+# Chrome/headless browser profiles
+chrome-headless-profile-live-dom/
+autoflow-frontend/chrome-headless-profile-live-dom/
+
+# OS
+.DS_Store
+Thumbs.db
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv/
+# Backend SQLite DB
+*.sqlite

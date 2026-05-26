@@ -1,0 +1,4 @@
+name,email,telegram_chat_id,amount,due_date,status
+Rahul Sharma,rahul@example.com,100001,14500,2026-03-01,unpaid
+Anita Verma,anita@example.com,100002,8800,2026-04-10,unpaid
+Deepak Patel,deepak@example.com,100003,22100,2026-03-15,paid

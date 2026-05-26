@@ -1,0 +1,7 @@
+student_name,attendance_percent,last_seen,email,parent_email,status
+Aditya Sharma,65,10-05-2026,maxi123why@example.com,maxi123why@gmail.com,Low
+Sanya Gupta,92,12-05-2026,sanya@example.com,parent.sanya@gmail.com,Good
+Rahul Verma,40,08-05-2026,rahul@example.com,parent.rahul@gmail.com,Critical
+Priya Das,78,11-05-2026,priya@example.com,parent.priya@gmail.com,Warning
+Vikas Negi,55,09-05-2026,vikas@example.com,parent.vikas@gmail.com,Low
+Anjali Roy,88,12-05-2026,anjali@example.com,parent.anjali@gmail.com,Good

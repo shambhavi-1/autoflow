@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+autoflow.db
+generated_reports/*
+!generated_reports/.gitkeep
+uploads/*
+!uploads/.gitkeep
+storage/*
+!storage/.gitkeep
+storage/*.db
+storage/*.db-journal

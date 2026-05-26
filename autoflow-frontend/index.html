@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="canonical" href="">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <title>AutoFlow | Natural Language Automation Platform</title>
+    <meta name="description" content="AutoFlow helps small businesses create scheduled WhatsApp reminders, stock alerts, and PDF reports from one plain-English sentence." />
+    <meta property="og:title" content="AutoFlow | Natural Language Automation Platform" />
+    <meta property="og:site_name" content="AutoFlow | Natural Language Automation Platform">
+    <meta property="og:description" content="AutoFlow helps small businesses create scheduled WhatsApp reminders, stock alerts, and PDF reports from one plain-English sentence." />
+    <meta property="og:image" content="/uploads/NUBE01.jpg.webp" />
+    <meta property="twitter:title" content="AutoFlow | Natural Language Automation Platform" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="" />
+    <meta property="twitter:description" content="AutoFlow helps small businesses create scheduled WhatsApp reminders, stock alerts, and PDF reports from one plain-English sentence." />
+    <meta property="twitter:image" content="/uploads/NUBE01.jpg.webp" />
+    <link id="fav" rel="icon" href="/uploads/Favicon.png.webp" sizes="any">
+    <link rel="alternate" href="https://espaciolanube.com/" hreflang="es" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+    <div class="waiter" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#989490;z-index:300;">
+    </div>
+    <video id="videoLow" src="./vid.mp4" autoplay muted playsinline loop width="1" height="1" style="position:absolute;opacity:0;">
+    </video>
+    <div id="intro" style="position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;">
+    </div>
+    <div id="root"></div>
+    <div id="app"></div>
+    <script type="module">
+      const staticSkinPaths = ["/info", "/work", "/product/nube02"];
+      const publicClonePaths = ["/", ...staticSkinPaths];
+
+      function matchesPublicClonePath(pathname) {
+        if (publicClonePaths.includes(pathname)) return true;
+        return staticSkinPaths.some((prefix) => pathname.startsWith(prefix));
+      }
+
+      function ensureCloneStyles() {
+        const assets = [
+          { rel: "preload", as: "style", href: "/assets/main.css", key: "autoflow-clone-preload-style" },
+        ];
+
+        assets.forEach((asset) => {
+          if (document.querySelector(`link[data-autoflow-key="${asset.key}"]`)) return;
+          const link = document.createElement("link");
+          Object.entries(asset).forEach(([name, value]) => {
+            if (name !== "key") link.setAttribute(name, value);
+          });
+          link.dataset.autoflowKey = asset.key;
+          document.head.appendChild(link);
+        });
+
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector('link[data-autoflow-key="autoflow-clone-style"]');
+          if (existing) {
+            resolve();
+            return;
+          }
+
+          const stylesheet = document.createElement("link");
+          stylesheet.rel = "stylesheet";
+          stylesheet.href = "/assets/main.css";
+          stylesheet.dataset.autoflowKey = "autoflow-clone-style";
+          stylesheet.onload = () => resolve();
+          stylesheet.onerror = reject;
+          document.head.appendChild(stylesheet);
+        });
+      }
+
+      function clearShellOverlay() {
+        document.querySelector(".waiter")?.remove();
+        document.querySelector(".ldr")?.remove();
+        document.documentElement.style.backgroundColor = "#f2f2f0";
+        document.body.style.backgroundColor = "#f2f2f0";
+      }
+
+      function prepareReactRoot() {
+        document.getElementById("app")?.remove();
+        document.getElementById("intro")?.remove();
+        document.getElementById("videoLow")?.remove();
+        document.querySelector(".waiter")?.remove();
+        document.querySelector(".ldr")?.remove();
+        document.documentElement.style.backgroundColor = "";
+        document.body.style.backgroundColor = "";
+      }
+
+      function decodeMarkup(markup) {
+        if (!markup) return "";
+        const parsed = new DOMParser().parseFromString(markup, "text/html");
+        return parsed.body.textContent || "";
+      }
+
+      function normalizeAssetUrl(source) {
+        if (!source) return source;
+        try {
+          const url = new URL(source, window.location.origin);
+          if (url.pathname.startsWith("/uploads/")) {
+            return url.pathname;
+          }
+          return source;
+        } catch {
+          return source;
+        }
+      }
+
+      function hydrateStaticMedia(root) {
+        root.querySelectorAll("img[data-src], img[data-lazy], video[data-src], video[data-lazy]").forEach((node) => {
+          const source = normalizeAssetUrl(node.getAttribute("data-src") || node.getAttribute("data-lazy"));
+          if (!source) return;
+
+          if (!node.getAttribute("src")) {
+            node.setAttribute("src", source);
+          }
+
+          node.classList.add("L");
+
+          if (node.tagName === "VIDEO") {
+            node.setAttribute("muted", "");
+            node.setAttribute("autoplay", "");
+            node.setAttribute("loop", "");
+            node.setAttribute("playsinline", "");
+            node.muted = true;
+            node.autoplay = true;
+            node.loop = true;
+            node.playsInline = true;
+            node.load();
+            node.play().catch(() => {});
+          }
+        });
+      }
+
+      function applyStaticProductState(root) {
+        if (!window.location.pathname.startsWith("/product/nube02")) return;
+
+        const main = root.querySelector("main.product");
+        if (!main) return;
+
+        const introBackground = main.querySelector(".product_intro_bg");
+        if (introBackground) {
+          introBackground.style.setProperty("--blur", "0px");
+          introBackground.style.setProperty("--gray", "0");
+        }
+
+        main.querySelector(".product_intro_bg .el")?.classList.add("A");
+        document.querySelector(".stckvid .el")?.classList.add("A");
+        main.querySelector(".product_intro_pag button")?.classList.add("A");
+
+        const homeSlider = main.querySelector(".home_slider");
+        if (homeSlider) {
+          homeSlider.style.setProperty("--blur", "0px");
+          homeSlider.style.setProperty("--scale", "1");
+          homeSlider.style.setProperty("--br", "0rem");
+        }
+
+        const firstSliderEl = main.querySelector(".home_slider_w .el");
+        if (firstSliderEl) {
+          firstSliderEl.classList.add("A");
+          firstSliderEl.style.transform = "translate(0vw)";
+        }
+        main.querySelector(".home_slider_pag button")?.classList.add("A");
+
+        main.querySelectorAll(".home_cards_sld").forEach((slider) => {
+          slider.classList.add("SV");
+          const cards = Array.from(slider.querySelectorAll(".sld_el"));
+          cards.forEach((card, index) => {
+            card.style.zIndex = String(cards.length - index);
+          });
+
+          if (cards[0]) {
+            cards[0].classList.add("A");
+            cards[0].style.opacity = "1";
+            cards[0].style.transform = "translateY(0%) scale(1)";
+          }
+          if (cards[1]) {
+            cards[1].style.opacity = "1";
+            cards[1].style.transform = "translateY(-14%) scale(0.85)";
+          }
+          if (cards[2]) {
+            cards[2].style.opacity = "1";
+            cards[2].style.transform = "translateY(-35%) scale(0.68)";
+          }
+        });
+
+        const exploreBrowse = main.querySelector(".about_team-news .browse");
+        if (exploreBrowse) {
+          exploreBrowse.style.opacity = "1";
+          exploreBrowse.style.transform = "translateY(0)";
+        }
+      }
+
+      function loadModuleScript(src) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = () => resolve();
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+
+      async function mountStaticSkin(pathname) {
+        const response = await fetch("/main", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: new URLSearchParams({
+            functionToCall: "getSkin",
+            views: JSON.stringify(pathname),
+            ops: JSON.stringify({ base: window.location.origin })
+          }).toString()
+        });
+
+        const payload = await response.json();
+        const app = document.querySelector("#app");
+        if (!app || !payload?.skin) return;
+
+        const navMarkup = decodeMarkup(payload.nav);
+        const skinMarkup = decodeMarkup(payload.skin);
+
+        app.innerHTML = `${navMarkup}${skinMarkup}`;
+        hydrateStaticMedia(app);
+        applyStaticProductState(app);
+        clearShellOverlay();
+      }
+
+      function shouldMountStaticSkin(pathname) {
+        return staticSkinPaths.some((prefix) => pathname.startsWith(prefix));
+      }
+
+      (async () => {
+        const pathname = window.location.pathname;
+
+        if (!matchesPublicClonePath(pathname)) {
+          prepareReactRoot();
+          await import("/src/main.jsx");
+          return;
+        }
+
+        document.documentElement.style.backgroundColor = "#989490";
+        document.body.style.backgroundColor = "#989490";
+
+        try {
+          await ensureCloneStyles();
+          if (shouldMountStaticSkin(pathname)) {
+            await mountStaticSkin(pathname);
+            await loadModuleScript("/" + "content-overrides.js");
+            applyStaticProductState(document.querySelector("#app"));
+          } else {
+            await loadModuleScript("/assets/" + "main.js");
+            await loadModuleScript("/" + "content-overrides.js");
+          }
+        } catch (error) {
+          console.error("Public clone boot failed.", error);
+        }
+
+        window.setTimeout(() => {
+          clearShellOverlay();
+        }, 2500);
+      })();
+    </script>
+</body>
+</html>
